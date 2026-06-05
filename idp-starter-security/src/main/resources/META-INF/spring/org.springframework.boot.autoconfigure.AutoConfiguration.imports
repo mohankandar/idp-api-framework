@@ -1,0 +1,4 @@
+com.idp.framework.security.SecurityAutoConfiguration
+com.idp.framework.security.MethodSecurityAutoConfiguration
+com.idp.framework.security.token.IdpTokenEndpointAutoConfiguration
+com.idp.framework.security.saml.SamlSecurityAutoConfiguration

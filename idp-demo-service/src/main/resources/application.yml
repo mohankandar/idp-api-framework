@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: idp-demo-service
+  datasource:
+    url: jdbc:h2:mem:demodb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  liquibase:
+    enabled: false
+
+# Idp Framework Configuration (production-like defaults)
+idp:
+  app-name: idp-demo-service
+  web:
+    enabled: true
+    error-handling:
+      enabled: true
+  security:
+    enabled: true
+    mode: jwt
+    permit-paths:
+      - /actuator/health
+      - /actuator/info
+      - /swagger-ui/**
+      - /v3/api-docs/**
+  audit:
+    enabled: true
+    mode: log
+    fail-on-error: false
+  observability:
+    enabled: true
+    metrics:
+      enabled: true
+    tracing:
+      enabled: false
+  data:
+    redis:
+      enabled: false
+  storage:
+    enabled: true
+    provider: local
+    local:
+      base-path: ./demo-storage
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

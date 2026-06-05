@@ -1,0 +1,11 @@
+# Local development profile
+# Usage: run with --spring.profiles.active=local
+
+idp:
+  security:
+    mode: none    # Safe for local dev (non-production profile)
+  storage:
+    enabled: true
+    provider: local
+    local:
+      base-path: ./demo-storage

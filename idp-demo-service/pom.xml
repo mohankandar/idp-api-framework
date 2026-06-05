@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.idp.framework</groupId>
+        <artifactId>idp-parent</artifactId>
+        <version>0.1.2-SNAPSHOT</version>
+        <relativePath>../idp-parent/pom.xml</relativePath>
+    </parent>
+
+    <artifactId>idp-demo-service</artifactId>
+    <version>0.1.2-SNAPSHOT</version>
+    <name>Idp :: Demo Service</name>
+    <description>Minimal reference implementation demonstrating Idp framework consumption</description>
+    <packaging>jar</packaging>
+
+    <properties>
+        <start-class>com.idp.demo.DemoApplication</start-class>
+        <test.failIfNoTests>true</test.failIfNoTests>
+    </properties>
+
+    <dependencies>
+        <!-- Idp Framework starters -->
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-platform</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-web</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-security</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-data</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-audit</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-observability</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-storage</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Database driver: H2 for demo -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>com.idp.framework</groupId>
+            <artifactId>idp-starter-test</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

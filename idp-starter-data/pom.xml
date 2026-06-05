@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.idp.framework</groupId>
+    <artifactId>idp-parent</artifactId>
+    <version>0.1.2-SNAPSHOT</version>
+    <relativePath>../idp-parent/pom.xml</relativePath>
+  </parent>
+
+  <artifactId>idp-starter-data</artifactId>
+  <version>0.1.2-SNAPSHOT</version>
+  <name>Idp :: Starter :: Data</name>
+  <description>Data starter: JPA, JDBC, Liquibase. Redis is optional (ConditionalOnClass + property).</description>
+
+  <properties>
+    <test.coverage.enabled>false</test.coverage.enabled>
+    <test.failIfNoTests>false</test.failIfNoTests>
+  </properties>
+
+  <dependencies>
+    <!-- Core Spring data: JDBC -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-jdbc</artifactId>
+    </dependency>
+
+    <!-- Spring Data JPA (Jakarta Persistence + Hibernate + Spring Data) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+
+    <!-- Liquibase migrations -->
+    <dependency>
+      <groupId>org.liquibase</groupId>
+      <artifactId>liquibase-core</artifactId>
+    </dependency>
+
+    <!-- Redis: OPTIONAL - only activated when class on classpath AND Idp.data.redis.enabled=true -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-redis</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Spring Cache: OPTIONAL - activated alongside Redis -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-cache</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Actuator health indicator for cache: OPTIONAL -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+      <optional>true</optional>
+    </dependency>
+
+    <!-- Embedded Redis for local dev: OPTIONAL, provided scope -->
+    <dependency>
+      <groupId>com.github.codemonstur</groupId>
+      <artifactId>embedded-redis</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Idp core contracts -->
+    <dependency>
+      <groupId>com.idp.framework</groupId>
+      <artifactId>idp-core</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <!-- JPA helpers (auditing, paging, specs) -->
+    <dependency>
+      <groupId>com.idp.framework</groupId>
+      <artifactId>idp-data-jpa</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <!-- Datasource performance monitoring -->
+    <dependency>
+      <groupId>net.ttddyy</groupId>
+      <artifactId>datasource-proxy</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>com.github.spotbugs</groupId>
+      <artifactId>spotbugs-annotations</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Test dependencies -->
+    <dependency>
+      <groupId>com.idp.framework</groupId>
+      <artifactId>idp-starter-test</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

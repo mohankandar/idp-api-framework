@@ -1,0 +1,2 @@
+com.idp.framework.partner.PartnerAutoConfiguration
+com.idp.framework.partner.feign.PartnerFeignAutoConfiguration

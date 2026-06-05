@@ -1,0 +1,5 @@
+com.idp.framework.data.IdpDataAutoConfiguration
+com.idp.framework.data.redis.RedisAutoConfiguration
+com.idp.framework.data.redis.EmbeddedRedisAutoConfiguration
+com.idp.framework.data.cache.IdpCacheAutoConfiguration
+com.idp.framework.data.cache.IdpCacheActuatorAutoConfiguration
